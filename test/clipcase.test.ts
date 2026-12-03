@@ -243,3 +243,16 @@ test('writes and loads relative and absolute local config paths', async () => {
   const absolute = await loadConfig(dir);
   assert.equal(absolute.storageDir, absoluteDir);
 });
+
+test('detects GitHub token prefixes at the payload boundary without exposing values', () => {
+  for (const prefix of ['ghp_', 'ghs_', 'github_pat_']) {
+    const boundaryToken = `${prefix}${'a'.repeat(20)}`;
+    const belowBoundaryToken = `${prefix}${'a'.repeat(19)}`;
+    const findings = findSecrets(`boundary=${boundaryToken}`);
+    assert.deepEqual(findings.map(({ label, pattern }) => ({ label, pattern })), [
+      { label: 'GitHub token', pattern: 'GitHub token format' },
+    ]);
+    assert.equal(JSON.stringify(findings).includes(boundaryToken), false);
+    assert.deepEqual(findSecrets(`below=${belowBoundaryToken}`), []);
+  }
+});
