@@ -36,6 +36,13 @@ try {
     "examples/bug-handoff/terminal.txt"
   ];
   const includedForbiddenFiles = forbiddenFiles.filter((file) => publishedFiles.has(file));
+  const secretFixture = publishedFiles.has("fixtures/secret.txt") ? "fixtures/secret.txt" : null;
+  const secretFixtureContent = secretFixture
+    ? await readFile(join(process.cwd(), secretFixture), "utf8")
+    : "";
+  const secretLikeFixtureContent = /(?:api[_-]?key|token|password|secret)\s*[:=]\s*[^\s"']{8,}/i.test(
+    secretFixtureContent
+  );
 
   if (missing.length > 0) {
     console.error("clipcase package smoke failed; missing expected file(s):");
@@ -50,6 +57,18 @@ try {
     for (const file of includedForbiddenFiles) {
       console.error(`- ${file}`);
     }
+    process.exit(1);
+  }
+
+  if (secretLikeFixtureContent) {
+    console.error("clipcase package smoke failed; a packed fixture contains secret-like content:");
+    console.error(`- ${secretFixture}`);
+    process.exit(1);
+  }
+
+  if (secretFixture && !secretLikeFixtureContent) {
+    console.error("clipcase package smoke failed; the test-only secret fixture no longer exercises the guard:");
+    console.error(`- ${secretFixture}`);
     process.exit(1);
   }
 
