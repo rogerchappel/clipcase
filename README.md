@@ -155,7 +155,7 @@ npm run package:smoke
 npm run release:check
 ```
 
-`npm run package:smoke` verifies required package files and the installed `clipcase` CLI help.
+`npm run package:smoke` verifies required package files, excludes test-only fixtures from the tarball, scans any packed `fixtures/secret.txt` for secret-like assignments, and checks the installed `clipcase` CLI help. `fixtures/secret.txt` is synthetic input used by the local smoke test to verify secret blocking; it is intentionally excluded from the published package.
 
 Version tags currently build a package tarball and attach it to a GitHub
 release. Before creating the tarball, the workflow requires the tag to exactly
