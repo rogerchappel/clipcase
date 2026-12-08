@@ -20,3 +20,5 @@ jobs:
         run: npx --yes npm@10.9.4 ci
       - name: Run complete release check suite
         run: npx --yes npm@10.9.4 run release:check
+      - name: Validate optional agent tooling
+        run: bash scripts/validate.sh
