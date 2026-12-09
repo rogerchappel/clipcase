@@ -23,6 +23,7 @@ test("release:check runs every required validation step before optional agent-qc
     "npm run smoke",
     "npm run package:smoke",
     "npm run release:contract",
+    "npm run node:matrix:contract",
     "npm run workflow:contract",
     "bash scripts/validate.sh",
   ];
