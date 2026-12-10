@@ -1,0 +1,5 @@
+# Keep the published CLI focused; tests and test-only fixtures are repository-only.
+test/
+fixtures/secret.txt
+examples/bug-handoff/repro.txt
+examples/bug-handoff/terminal.txt
