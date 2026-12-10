@@ -31,11 +31,17 @@ try {
   ];
   const missing = expectedFiles.filter((file) => !publishedFiles.has(file));
   const forbiddenFiles = [
+    "test/cli.test.ts",
+    "test/clipcase.test.ts",
+    "test/release-tag.test.ts",
+    "test/validate-script.test.mjs",
+    "test/validate-standalone.test.mjs",
     "fixtures/secret.txt",
     "examples/bug-handoff/repro.txt",
     "examples/bug-handoff/terminal.txt"
   ];
   const includedForbiddenFiles = forbiddenFiles.filter((file) => publishedFiles.has(file));
+  const packedTests = [...publishedFiles].filter((file) => file.startsWith("test/"));
   const secretFixture = publishedFiles.has("fixtures/secret.txt") ? "fixtures/secret.txt" : null;
   const secretFixtureContent = secretFixture
     ? await readFile(join(process.cwd(), secretFixture), "utf8")
@@ -52,9 +58,9 @@ try {
     process.exit(1);
   }
 
-  if (includedForbiddenFiles.length > 0) {
-    console.error("clipcase package smoke failed; test-only fixture(s) were packed:");
-    for (const file of includedForbiddenFiles) {
+  if (includedForbiddenFiles.length > 0 || packedTests.length > 0) {
+    console.error("clipcase package smoke failed; test-only file(s) were packed:");
+    for (const file of [...new Set([...includedForbiddenFiles, ...packedTests])]) {
       console.error(`- ${file}`);
     }
     process.exit(1);
