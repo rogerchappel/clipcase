@@ -30,6 +30,12 @@ try {
     "scripts/smoke.sh"
   ];
   const missing = expectedFiles.filter((file) => !publishedFiles.has(file));
+  const forbiddenFiles = [
+    "fixtures/secret.txt",
+    "examples/bug-handoff/repro.txt",
+    "examples/bug-handoff/terminal.txt"
+  ];
+  const includedForbiddenFiles = forbiddenFiles.filter((file) => publishedFiles.has(file));
 
   if (missing.length > 0) {
     console.error("clipcase package smoke failed; missing expected file(s):");
@@ -37,6 +43,18 @@ try {
       console.error(`- ${file}`);
     }
     process.exit(1);
+  }
+
+  if (includedForbiddenFiles.length > 0) {
+    console.error("clipcase package smoke failed; test-only fixture(s) were packed:");
+    for (const file of includedForbiddenFiles) {
+      console.error(`- ${file}`);
+    }
+    process.exit(1);
+  }
+
+  if (!publishedFiles.has("fixtures/repro.txt")) {
+    throw new Error("clipcase package smoke failed; public repro fixture is missing");
   }
 
   const installDir = join(tempDir, "install");
