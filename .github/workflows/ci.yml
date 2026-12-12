@@ -16,5 +16,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
-      - run: npx --yes npm@10.9.4 ci
-      - run: npx --yes npm@10.9.4 run release:check
+      - name: Install dependencies
+        run: npx --yes npm@10.9.4 ci
+      - name: Run complete release check suite
+        run: npx --yes npm@10.9.4 run release:check
