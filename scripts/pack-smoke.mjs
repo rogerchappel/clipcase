@@ -27,7 +27,9 @@ try {
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
-    "scripts/smoke.sh"
+    "scripts/smoke.sh",
+    "examples/bug-handoff/repro.txt",
+    "examples/bug-handoff/terminal.txt"
   ];
   const missing = expectedFiles.filter((file) => !publishedFiles.has(file));
   const forbiddenFiles = [
@@ -36,9 +38,7 @@ try {
     "test/release-tag.test.ts",
     "test/validate-script.test.mjs",
     "test/validate-standalone.test.mjs",
-    "fixtures/secret.txt",
-    "examples/bug-handoff/repro.txt",
-    "examples/bug-handoff/terminal.txt"
+    "fixtures/secret.txt"
   ];
   const includedForbiddenFiles = forbiddenFiles.filter((file) => publishedFiles.has(file));
   const packedTests = [...publishedFiles].filter((file) => file.startsWith("test/"));

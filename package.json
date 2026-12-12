@@ -17,7 +17,7 @@
     "docs",
     "examples/*.md",
     "examples/*.sh",
-    "examples/bug-handoff/*.md",
+    "examples/bug-handoff",
     "fixtures/repro.txt",
     "scripts/smoke.sh",
     "SECURITY.md",
